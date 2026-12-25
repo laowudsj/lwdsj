@@ -41,14 +41,74 @@ p a{color:#385c28;text-decoration:underline}b{color:#3f6625}dialog .btn{margin-t
 <dialog id="guide">
  <h2>网页单机 · 1.20.1 兼容版</h2>
  <p><b>操作</b>　点击画面控制鼠标，WASD 移动，空格跳跃，左键挖掘，右键使用或放置，E 打开背包，Esc 打开菜单。</p>
- <p><b>保存进度</b>　每次点「网页游玩」都会新开一个世界。按 T 输入 <code>/export</code> 并回车可尝试导出 ZIP，请确认文件下载成功再退出。可将导出的 ZIP 拖入「主菜单」的游戏画面尝试读档。</p>
- <p>兼容版的存档和读档可能失败。请保留 ZIP 备份，先验证读档再长期建造。已保存的世界可在「主菜单」→「Singleplayer」中查找。</p>
+ <p><b>保存进度</b>　每次进入都会新开一个世界。按 T 输入 <code>/export</code> 并回车，等 ZIP 下载完成后，用下方按钮整理存档。处理只在本机进行，原文件会保留。</p>
+ <button class="btn" type="button" id="fix">选择导出的 ZIP，整理存档</button>
+ <input type="file" accept=".zip" id="archive" hidden>
+ <p role="status" id="result"></p>
+ <p><b>读取进度</b>　把整理后的 ZIP 拖入<a href="game.html?saves=1" target="_blank" rel="noopener">主菜单</a>游戏画面。确认地图大小大于 0 B，再点 Play。浏览器内保存可能失败，请保留 ZIP 备份。</p>
  <p><b>关于原版</b>　此页嵌入 <a href="https://github.com/zardoy/minecraft-web-client" target="_blank" rel="noopener noreferrer">Prismarine Web Client</a>，按 1.20.1 配置启动。地形、物品和生物等与原版存在差异。完整 Java 版需用 <a href="https://www.minecraft.net/zh-hans/download" target="_blank" rel="noopener noreferrer">官方启动器</a>，在「安装配置」中新建 1.20.1 并进入单人游戏。</p>
  <p>画面加载失败时可<a id="direct" target="_blank" rel="noopener noreferrer">直接打开 mcraft.fun ↗</a>。直连页面的存档空间可能独立。</p>
  <form method="dialog"><button class="btn green">返回游戏</button></form>
 </dialog>
 <script>
 const $=id=>document.getElementById(id),game=$('client'),saves=new URLSearchParams(location.search).get('saves')==='1';
+// The web client stores level.dat in temp/ but may put region and playerdata in temp/temp/.
+// Move only directory names. The original ZIP stays untouched and no entries are decompressed.
+function prepareWorld(bytes){
+ const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+ const u32=i=>view.getUint32(i,true),u16=i=>view.getUint16(i,true);
+ function check(ok){if(!ok)throw Error('请选择本页用 /export 导出的完整 ZIP 文件。')}
+ const end=bytes.length-22;
+ check(end>=0&&u32(end)===0x06054b50&&u16(end+20)===0&&u32(end+4)===0);
+ const count=u16(end+10),start=u32(end+16);
+ check(count&&count<65535&&u16(end+8)===count&&start+u32(end+12)===end);
+ const decoder=new TextDecoder(),encoder=new TextEncoder(),names=new Set(),records=[];
+ let p=start,last=0;
+ for(let i=0;i<count;i++){
+   check(p+46<=end&&u32(p)===0x02014b50);
+   const offset=u32(p+42),n=u16(p+28),size=u32(p+20),data=offset+30+n;
+   check(p+46+n<=end&&offset===last&&data+size<=start&&u32(offset)===0x04034b50&&u16(offset+26)===n);
+   check(!u16(p+30)&&!u16(p+32)&&!u16(offset+28)&&!u16(p+8)&&!u16(offset+6));
+   check(u16(p+10)===0&&u16(offset+8)===0&&u32(p+24)===size&&u32(offset+18)===size&&u32(offset+22)===size&&u32(p+16)===u32(offset+14));
+   const name=decoder.decode(bytes.subarray(p+46,p+46+n));
+   check(name===decoder.decode(bytes.subarray(offset+30,data))&&/^[\w.-]+(?:\/[\w.-]+)*\/?$/.test(name)&&!name.split('/').some(x=>x==='.'||x==='..')&&!names.has(name));
+   names.add(name);records.push({name,p,offset,data,size});last=data+size;p+=46+n;
+ }
+ check(last===start&&p===end);
+ const regions=records.filter(r=>r.name.startsWith('temp/temp/region/')&&r.name.endsWith('.mca')&&r.size>0);
+ if(!regions.length&&records.some(r=>/^(temp\/)?region\/.*\.mca$/.test(r.name)))throw Error('区块目录已在正确位置，可将原 ZIP 拖入主菜单。');
+ if(!regions.length||!names.has('temp/level.dat'))throw Error('未找到完整地图。请等区块加载完成再用 /export 导出。');
+ const local=[],central=[],outNames=new Set();
+ let pos=0,centralSize=0;
+ for(const {name,p,offset,data,size} of records){
+   if(name==='temp/temp/'&&!size)continue;
+   const path=name.replace(/^temp\/temp\//,'temp/');
+   check(!outNames.has(path));outNames.add(path);
+   const file=bytes.slice(offset,offset+30),entry=bytes.slice(p,p+46),encoded=encoder.encode(path);
+   new DataView(file.buffer).setUint16(26,encoded.length,true);
+   const e=new DataView(entry.buffer);e.setUint16(28,encoded.length,true);e.setUint32(42,pos,true);
+   local.push(file,encoded,bytes.subarray(data,data+size));central.push(entry,encoded);
+   pos+=30+encoded.length+size;centralSize+=46+encoded.length;
+ }
+ const tail=bytes.slice(end),e=new DataView(tail.buffer);
+ e.setUint16(8,outNames.size,true);e.setUint16(10,outNames.size,true);e.setUint32(12,centralSize,true);e.setUint32(16,pos,true);
+ return new Blob([...local,...central,tail],{type:'application/zip'});
+}
+
+$('fix').onclick=()=>$('archive').click();
+$('archive').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ e.target.value='';$('fix').disabled=true;
+ try{
+  if(file.size>256*1024*1024)throw Error('存档超过 256 MB，请在电脑上解压，将 region 和 playerdata 文件夹移到与 level.dat 同级。');
+  const ready=prepareWorld(new Uint8Array(await file.arrayBuffer()));
+  const link=document.createElement('a');link.href=URL.createObjectURL(ready);
+  link.download='WebMC-1.20.1-'+Date.now()+'.zip';link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+  $('result').textContent='已整理，请在下载列表查看 '+link.download;
+ }catch(error){$('result').textContent=error.message}
+ finally{$('fix').disabled=false}
+};
 const url=new URL('https://mcraft.fun/');
 if(saves){
  $('worlds').textContent='新世界';$('worlds').href='game.html';document.title='主菜单 · 网页单机';
