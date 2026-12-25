@@ -2,824 +2,93 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>网页版 · 我们的服务器</title>
-<meta name="description" content="我们的服务器网页版：打开浏览器就能进入 Minecraft 1.20.1 世界。">
-<meta name="theme-color" content="#1b1b1b">
-<script>
-  // 直接双击本地文件打开时，转到本机 WebMC 网关提供的同源游戏页；网关不可用时会显示无法连接。
-  if (location.protocol === "file:") {
-    location.replace("http://127.0.0.1:8787/game.html" + location.search + location.hash);
-  }
-</script>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><rect width='16' height='16' fill='%238B5A3C'/><rect width='16' height='5' fill='%237CC04B'/><rect width='16' height='2' fill='%2393D45E'/><rect x='3' y='5' width='3' height='2' fill='%237CC04B'/><rect x='10' y='5' width='2' height='2' fill='%237CC04B'/><rect x='4' y='9' width='2' height='2' fill='%236B4429'/><rect x='11' y='11' width='2' height='2' fill='%236B4429'/></svg>">
-<style>
-@font-face {
-  font-family: "MCPixel";
-  src: url("/assets/mcpixel.woff2") format("woff2");
-  font-display: swap;
-}
-
-:root {
-  --bg: #1b1b1b;
-  --ink: #ffffff;
-  --muted: #b9b9b9;
-  --faint: #858585;
-  --yellow: #ffffa0;
-  --grass: #7cc04b;
-  --grass-light: #93d45e;
-  --grass-dark: #5e9e38;
-  --dirt: #8b5a3c;
-  --sky-a: #3f58bc;
-  --sky-b: #4f6fdb;
-  --blue-hover: #7e88bf;
-  --shadow: #3f3f3f;
-}
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  min-width: 320px;
-  font-family: "MCPixel", "Ark Pixel 12px Proportional zh_cn", "Zpix", "Microsoft YaHei", sans-serif;
-  font-size: 18px;
-  line-height: 1.7;
-  color: var(--ink);
-  background-color: #171717;
-  background-image:
-    linear-gradient(45deg, #1d1d1d 25%, transparent 25%, transparent 75%, #1d1d1d 75%),
-    linear-gradient(45deg, #1d1d1d 25%, transparent 25%, transparent 75%, #1d1d1d 75%);
-  background-size: 18px 18px;
-  background-position: 0 0, 9px 9px;
-  overflow-x: hidden;
-  -webkit-font-smoothing: none;
-  font-smooth: never;
-  text-rendering: optimizeSpeed;
-}
-::selection { background: #ffff00; color: #000; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; }
-[hidden] { display: none !important; }
-
-.page {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background:
-    radial-gradient(ellipse 62% 52% at 83% 8%, rgba(79, 111, 219, .22), transparent 68%),
-    radial-gradient(ellipse 50% 48% at 8% 48%, rgba(124, 192, 75, .08), transparent 70%);
-}
-
-/* ---------- 顶部导航 ---------- */
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px clamp(16px, 3vw, 36px);
-  background: rgba(0, 0, 0, .78);
-  border-bottom: 4px solid #000;
-  backdrop-filter: blur(6px);
-}
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 24px;
-  line-height: 36px;
-  text-shadow: 2px 2px 0 var(--shadow);
-  white-space: nowrap;
-}
-.brand-mark {
-  width: 30px;
-  height: 30px;
-  flex: 0 0 30px;
-  background:
-    linear-gradient(to bottom, #93d45e 0 6px, #7cc04b 6px 11px, transparent 11px),
-    repeating-linear-gradient(90deg, transparent 0 4px, #7cc04b 4px 8px, transparent 8px 13px) 0 11px / 13px 5px no-repeat,
-    linear-gradient(to bottom, #9b6846 0 5px, #8b5a3c 5px 100%);
-  border: 3px solid #000;
-  box-shadow: inset 3px 3px 0 rgba(255, 255, 255, .2), inset -3px -3px 0 rgba(0, 0, 0, .25);
-}
-.brand-sub { color: #d2d2d2; font-size: 18px; }
-.nav-right { display: flex; align-items: center; gap: clamp(10px, 2vw, 24px); }
-.nav-link {
-  font-size: 17px;
-  color: #dddddd;
-  text-shadow: 2px 2px 0 #222;
-  border-bottom: 2px solid transparent;
-  transition: color .12s steps(2), border-color .12s steps(2);
-}
-.nav-link:hover, .nav-link:focus-visible { color: var(--yellow); border-color: var(--yellow); outline: none; }
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 3px 10px;
-  font-size: 15px;
-  line-height: 26px;
-  color: #d6d6d6;
-  background: #242424;
-  border: 2px solid #000;
-  box-shadow: inset 2px 2px 0 #3b3b3b, inset -2px -2px 0 #111;
-  white-space: nowrap;
-}
-.status i {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  background: #888;
-  border: 2px solid #000;
-}
-.status[data-state="online"] { color: #d8f3c4; }
-.status[data-state="online"] i { background: var(--grass-light); box-shadow: 0 0 8px rgba(147, 212, 94, .6); }
-.status[data-state="offline"] { color: #ffd0c8; }
-.status[data-state="offline"] i { background: #d65c4a; }
-
-/* ---------- 按钮：沿用原站像素按钮语言 ---------- */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 58px;
-  padding: 8px 24px;
-  font-family: inherit;
-  font-size: 24px;
-  line-height: 34px;
-  color: #fff;
-  text-shadow: 2px 2px 0 var(--shadow);
-  background: #7d7d7d;
-  border: 4px solid #000;
-  border-radius: 0;
-  box-shadow: inset 4px 4px 0 #aaaaaa, inset -4px -4px 0 #555555;
-  user-select: none;
-  cursor: pointer;
-  transition: transform .12s steps(2), background-color .12s steps(2);
-}
-.btn:hover, .btn:focus-visible {
-  background: var(--blue-hover);
-  color: var(--yellow);
-  box-shadow: inset 4px 4px 0 #bcc5f5, inset -4px -4px 0 #4b5590;
-  outline: none;
-}
-.btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
-.btn:active { transform: translateY(3px); }
-.btn:disabled { opacity: .62; cursor: default; transform: none; }
-.btn-primary {
-  background: var(--grass-dark);
-  box-shadow: inset 4px 4px 0 #8fd45c, inset -4px -4px 0 #3f6b25;
-  text-shadow: 2px 2px 0 #2d5320;
-}
-.btn-primary:hover, .btn-primary:focus-visible {
-  background: #70b443;
-  color: var(--yellow);
-  box-shadow: inset 4px 4px 0 #a0e36e, inset -4px -4px 0 #4a7c2c;
-}
-.btn-ghost { background: #606060; box-shadow: inset 4px 4px 0 #858585, inset -4px -4px 0 #3a3a3a; }
-.play-icon {
-  display: inline-block;
-  width: 0;
-  height: 0;
-  border-top: 9px solid transparent;
-  border-bottom: 9px solid transparent;
-  border-left: 15px solid #fff;
-  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, .35));
-}
-
-/* ---------- 首屏 ---------- */
-.hero {
-  width: 100%;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: clamp(26px, 4vw, 58px) clamp(18px, 4vw, 56px) clamp(30px, 4vw, 56px);
-  display: grid;
-  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
-  align-items: center;
-  gap: clamp(28px, 4.4vw, 68px);
-}
-.intro { min-width: 0; }
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 20px;
-  font-size: 15px;
-  letter-spacing: 2px;
-  color: var(--yellow);
-  text-shadow: 2px 2px 0 #4b4420;
-}
-.eyebrow::before {
-  content: "";
-  width: 12px;
-  height: 12px;
-  background: var(--grass-light);
-  border: 3px solid #000;
-  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, .3);
-}
-h1 {
-  margin: 0;
-  font-size: clamp(42px, 5vw, 76px);
-  font-weight: 400;
-  line-height: 1.17;
-  letter-spacing: 1px;
-  text-shadow: 4px 4px 0 #262626, 7px 7px 0 rgba(0, 0, 0, .35);
-}
-h1 .accent { color: #a6e36d; text-shadow: 4px 4px 0 #1d3d17, 7px 7px 0 rgba(0, 0, 0, .35); }
-.lead {
-  max-width: 33em;
-  margin: 24px 0 0;
-  font-size: clamp(18px, 1.5vw, 21px);
-  line-height: 1.8;
-  color: #dcdcdc;
-  text-shadow: 2px 2px 0 #101010;
-}
-.lead b { color: #fff; font-weight: 400; }
-.chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 3px 11px;
-  font-size: 15px;
-  line-height: 26px;
-  color: #d0d0d0;
-  background: #232323;
-  border: 2px solid #000;
-  box-shadow: inset 2px 2px 0 #383838, inset -2px -2px 0 #131313;
-  white-space: nowrap;
-}
-.chip .dot { width: 8px; height: 8px; background: var(--grass-light); }
-.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 30px; }
-.cta-row .btn { min-width: 190px; }
-.cta-note { margin: 16px 0 0; font-size: 16px; line-height: 1.65; color: #9e9e9e; }
-.specs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0;
-  margin: 28px 0 0;
-  padding-top: 22px;
-  border-top: 3px solid #000;
-  box-shadow: inset 0 3px 0 #2e2e2e;
-}
-.spec { flex: 1 1 120px; min-width: 120px; padding-right: 18px; }
-.spec + .spec { padding-left: 18px; border-left: 2px solid #303030; }
-.spec strong { display: block; font-weight: 400; font-size: 20px; line-height: 1.35; color: #fff; }
-.spec span { display: block; margin-top: 3px; font-size: 14px; color: #8d8d8d; }
-
-/* ---------- 游戏区域 ---------- */
-.stage {
-  min-width: 0;
-  position: relative;
-  background: #2b2b2b;
-  border: 4px solid #000;
-  box-shadow: 8px 8px 0 rgba(0, 0, 0, .5), inset 3px 3px 0 #4a4a4a, inset -3px -3px 0 #181818;
-}
-.stage-top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  height: 36px;
-  padding: 0 12px;
-  font-size: 14px;
-  line-height: 36px;
-  color: #c0c0c0;
-  background: #141414;
-  border-bottom: 3px solid #000;
-  white-space: nowrap;
-}
-.window-dots { display: inline-flex; gap: 6px; flex: 0 0 auto; }
-.window-dots i {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  background: #616161;
-  border: 2px solid #000;
-  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, .28);
-}
-.window-dots i:first-child { background: var(--grass); }
-.stage-title { flex: 1 1 auto; text-align: center; overflow: hidden; text-overflow: ellipsis; }
-.stage-port { flex: 0 0 auto; color: #737373; font-size: 12px; letter-spacing: .5px; }
-.stage-toggle {
-  flex: 0 0 auto;
-  min-height: 24px;
-  padding: 1px 8px;
-  font-size: 12px;
-  line-height: 20px;
-  color: #c0c0c0;
-  background: #3a3a3a;
-  border: 2px solid #000;
-  box-shadow: inset 2px 2px 0 #585858, inset -2px -2px 0 #222;
-  cursor: pointer;
-}
-.stage-toggle:hover, .stage-toggle:focus-visible { color: var(--yellow); background: var(--blue); }
-.stage-toggle:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
-.screen {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: #0e1118;
-}
-#gameFrame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
-.stage.is-theater {
-  position: fixed;
-  inset: clamp(8px, 1.4vw, 16px);
-  z-index: 1000;
-  display: flex;
-  flex-direction: column;
-  width: auto;
-  max-width: none;
-  height: auto;
-  margin: 0;
-  box-shadow: 0 0 0 9999px rgba(5, 7, 18, .84), 8px 8px 0 rgba(0, 0, 0, .55), inset 3px 3px 0 #4a4a4a, inset -3px -3px 0 #181818;
-}
-.stage.is-theater .screen { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; }
-.stage.is-theater .stage-port { display: none; }
-body.theater-open { overflow: hidden; }
-
-.poster {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  padding: clamp(18px, 3.8vw, 42px);
-  overflow: hidden;
-  background: linear-gradient(#3f58bc 0%, #4f6fdb 30%, #7772d0 50%, #d58b9b 68%, #f4ae72 82%, #f8cd7d 100%);
-}
-.poster-sun {
-  position: absolute;
-  right: 12%;
-  bottom: 20%;
-  width: 14%;
-  aspect-ratio: 1;
-  background: #ffe596;
-  box-shadow: 0 0 0 7px rgba(255, 229, 150, .24), 0 0 48px rgba(255, 199, 105, .55);
-  image-rendering: pixelated;
-}
-.poster-mountains {
-  position: absolute;
-  left: 0; right: 0; bottom: 14%;
-  height: 39%;
-  background: linear-gradient(#3f3e78 0%, #5a4c8f 55%, #775b98 100%);
-  clip-path: polygon(0 100%, 0 72%, 7% 72%, 7% 56%, 14% 56%, 14% 68%, 22% 68%, 22% 45%, 29% 45%, 29% 32%, 37% 32%, 37% 48%, 45% 48%, 45% 63%, 53% 63%, 53% 44%, 61% 44%, 61% 27%, 69% 27%, 69% 43%, 77% 43%, 77% 58%, 85% 58%, 85% 68%, 93% 68%, 93% 54%, 100% 54%, 100% 100%);
-  opacity: .72;
-}
-.poster-cloud {
-  position: absolute;
-  height: 10px;
-  background: rgba(255, 255, 255, .52);
-  box-shadow: 18px -9px 0 0 rgba(255, 255, 255, .46), -14px -9px 0 0 rgba(255, 255, 255, .38), 34px 0 0 0 rgba(255, 255, 255, .28);
-}
-.poster-cloud.c1 { left: 8%; top: 18%; width: 54px; }
-.poster-cloud.c2 { right: 10%; top: 28%; width: 38px; opacity: .8; }
-.poster-cloud.c3 { left: 46%; top: 11%; width: 24px; opacity: .55; }
-.poster-ground {
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  height: 15%;
-  background: linear-gradient(to bottom, #93d45e 0 10%, #7cc04b 10% 28%, #5e9e38 28% 36%, #8b5a3c 36% 100%);
-  border-top: 4px solid #000;
-}
-.poster-ground::before {
-  content: "";
-  position: absolute;
-  inset: 36% 0 0 0;
-  background: repeating-linear-gradient(90deg, transparent 0 18px, rgba(0, 0, 0, .18) 18px 25px, transparent 25px 58px, rgba(255, 255, 255, .06) 58px 66px);
-}
-.poster-ground::after {
-  content: "";
-  position: absolute;
-  left: 0; right: 0; top: 0;
-  height: 10px;
-  background: repeating-linear-gradient(90deg, transparent 0 18px, #6db544 18px 30px, transparent 30px 47px, #6db544 47px 58px, transparent 58px 86px);
-}
-.poster-copy { position: relative; z-index: 2; max-width: 62%; text-shadow: 2px 2px 0 #1a2255; }
-.poster-badge {
-  display: inline-block;
-  padding: 2px 10px;
-  font-size: 13px;
-  line-height: 24px;
-  letter-spacing: 1px;
-  color: var(--yellow);
-  background: rgba(0, 0, 0, .52);
-  border: 2px solid #000;
-  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, .14);
-  text-shadow: none;
-}
-.poster h2 {
-  margin: 12px 0 0;
-  font-weight: 400;
-  font-size: clamp(26px, 3.1vw, 42px);
-  line-height: 1.28;
-  letter-spacing: .5px;
-  text-shadow: 3px 3px 0 #1b2460;
-}
-.poster p { margin: 12px 0 0; font-size: 17px; line-height: 1.65; color: #fff; max-width: 24em; }
-.poster .btn { margin-top: 22px; min-height: 54px; font-size: 22px; padding: 7px 22px; }
-
-.loader {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  background: rgba(11, 13, 19, .96);
-  text-align: center;
-}
-.loader-bar {
-  width: min(300px, 62%);
-  height: 22px;
-  padding: 3px;
-  background: #111;
-  border: 3px solid #000;
-  box-shadow: inset 2px 2px 0 #2e2e2e, 0 0 0 2px #444;
-  overflow: hidden;
-}
-.loader-bar span {
-  display: block;
-  width: 42%;
-  height: 100%;
-  background: repeating-linear-gradient(90deg, #8fd45c 0 8px, #5e9e38 8px 12px);
-  animation: loader-run 1.5s steps(8) infinite;
-}
-@keyframes loader-run {
-  0% { transform: translateX(-120%); }
-  100% { transform: translateX(260%); }
-}
-.loader p { margin: 0; color: #d0d0d0; font-size: 18px; text-shadow: 2px 2px 0 #000; }
-.loader small { color: #7e7e7e; font-size: 14px; }
-
-.stage-bottom {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 38px;
-  padding: 5px 12px;
-  font-size: 14px;
-  line-height: 26px;
-  color: #b9b9b9;
-  background: #1c1c1c;
-  border-top: 3px solid #000;
-}
-.stage-dot { width: 10px; height: 10px; flex: 0 0 10px; background: #777; border: 2px solid #000; }
-.stage[data-state="loading"] .stage-dot { background: #e9c64c; animation: blink .7s steps(2) infinite; }
-.stage[data-state="playing"] .stage-dot { background: var(--grass-light); box-shadow: 0 0 8px rgba(147, 212, 94, .55); }
-@keyframes blink { 50% { opacity: .25; } }
-.stage-tip { margin-left: auto; color: #7f7f7f; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-/* ---------- 入门指引 ---------- */
-.guide {
-  width: 100%;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: clamp(20px, 3vw, 40px) clamp(18px, 4vw, 56px) clamp(44px, 5vw, 72px);
-}
-.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 22px; }
-.kicker { margin: 0 0 4px; font-size: 14px; letter-spacing: 2px; color: var(--yellow); text-shadow: 2px 2px 0 #4b4420; }
-.section-head h2 { margin: 0; font-weight: 400; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.3; text-shadow: 3px 3px 0 #262626; }
-.section-note { margin: 0; color: #8d8d8d; font-size: 16px; }
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.card {
-  position: relative;
-  padding: 24px 24px 22px;
-  background: #252525;
-  border: 4px solid #000;
-  box-shadow: 6px 6px 0 rgba(0, 0, 0, .4), inset 3px 3px 0 #3b3b3b, inset -3px -3px 0 #151515;
-}
-.card-num {
-  display: inline-block;
-  margin-bottom: 14px;
-  padding: 1px 9px;
-  font-size: 15px;
-  line-height: 26px;
-  color: #1b2a0f;
-  background: var(--grass-light);
-  border: 3px solid #000;
-  box-shadow: inset 2px 2px 0 #c7f3a2, inset -2px -2px 0 #5e9e38;
-  text-shadow: 1px 1px 0 rgba(255, 255, 255, .32);
-}
-.card h3 { margin: 0 0 8px; font-weight: 400; font-size: 25px; line-height: 1.4; color: #fff; text-shadow: 2px 2px 0 #3f3f3f; }
-.card p { margin: 0; color: #b9b9b9; font-size: 17px; line-height: 1.75; }
-.card kbd {
-  display: inline-block;
-  padding: 0 6px;
-  font-family: inherit;
-  font-size: 15px;
-  line-height: 24px;
-  color: #fff;
-  background: #3b3b3b;
-  border: 2px solid #000;
-  box-shadow: inset 2px 2px 0 #565656, inset -2px -2px 0 #242424;
-}
-.notice {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  margin-top: 20px;
-  padding: 16px 20px;
-  background: #1d2636;
-  border: 4px solid #000;
-  box-shadow: inset 3px 3px 0 #2b3a52, inset -3px -3px 0 #111a28;
-  color: #c4d2e5;
-  font-size: 16px;
-  line-height: 1.75;
-}
-.notice-mark {
-  flex: 0 0 26px;
-  width: 26px;
-  height: 26px;
-  margin-top: 2px;
-  line-height: 22px;
-  text-align: center;
-  color: #1e2c40;
-  background: #ffe28a;
-  border: 3px solid #000;
-  box-shadow: inset 2px 2px 0 #fff1bd, inset -2px -2px 0 #c7a252;
-  font-size: 16px;
-}
-.notice b { color: #fff; font-weight: 400; }
-.notice p { margin: 0; }
-
-footer {
-  margin-top: auto;
-  padding: 18px clamp(18px, 4vw, 56px) 22px;
-  color: #7f7f7f;
-  font-size: 14px;
-  line-height: 1.7;
-  text-align: center;
-  background: #101010;
-  border-top: 4px solid #000;
-}
-footer strong { font-weight: 400; color: #a9a9a9; }
-footer a { color: #d2d2d2; text-decoration: none; border-bottom: 2px solid #555; }
-footer a:hover, footer a:focus-visible { color: var(--yellow); border-color: var(--yellow); outline: none; }
-
-@media (max-width: 1040px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .intro { text-align: left; }
-  .lead { max-width: 40em; }
-  .stage { max-width: 760px; width: 100%; margin: 0 auto; }
-  .brand-sub { display: none; }
-}
-@media (max-width: 760px) {
-  body { font-size: 17px; }
-  .nav { padding: 10px 14px; gap: 8px; }
-  .brand { font-size: 21px; gap: 9px; }
-  .brand-mark { width: 26px; height: 26px; flex-basis: 26px; }
-  .nav-link { display: none; }
-  .status { font-size: 13px; padding: 2px 8px; }
-  .hero { padding-top: 28px; gap: 28px; }
-  .eyebrow { font-size: 13px; margin-bottom: 16px; }
-  .lead { margin-top: 20px; }
-  .cta-row .btn { flex: 1 1 150px; min-width: 0; }
-  .specs { margin-top: 24px; }
-  .spec strong { font-size: 18px; }
-  .cards { grid-template-columns: 1fr; }
-  .stage-tip { display: none; }
-  .notice { padding: 14px 16px; font-size: 15px; }
-}
-@media (max-width: 560px) {
-  .poster { padding: 16px 18px; }
-  .poster-copy { max-width: 72%; }
-  .poster h2 { font-size: 24px; margin-top: 8px; }
-  .poster p { display: none; }
-  .poster .btn { margin-top: 12px; min-height: 44px; font-size: 19px; padding: 4px 15px; gap: 8px; }
-  .poster-badge { font-size: 11px; line-height: 19px; padding: 1px 7px; }
-  .play-icon { border-top-width: 7px; border-bottom-width: 7px; border-left-width: 12px; }
-  .poster-cloud.c3 { display: none; }
-  .stage-port { display: none; }
-  .stage-title { text-align: left; }
-  .specs { gap: 16px 0; }
-  .spec { flex-basis: 45%; }
-  .spec:nth-child(3) { padding-left: 0; border-left: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WebMC · 我的世界本地单机指南</title>
+<meta name="description" content="在自己的 Windows 电脑上运行 WebMC，在浏览器里探索独立的 1.20.1 生存世界。">
+<link rel="icon" href="assets/cube.svg">
+<link rel="stylesheet" href="assets/home.css">
+<script defer src="assets/settings.js"></script>
+<script defer src="assets/home.js"></script>
 </head>
 <body>
-<div class="page" id="top">
-  <header class="nav">
-    <a class="brand" href="/" aria-label="返回我们的服务器首页" title="返回我们的服务器首页">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span>我们的服务器</span>
-      <span class="brand-sub">· 网页版</span>
-    </a>
-    <div class="nav-right">
-      <a class="nav-link" href="/">返回主站</a>
-      <a class="nav-link" href="#play">游戏区域</a>
-      <a class="nav-link" href="#guide">操作指引</a>
-      <span class="status" id="relayStatus" data-state="checking" role="status" aria-live="polite"><i></i><span id="relayStatusText">检查中继…</span></span>
-    </div>
+<main class="scene" id="home">
+  <div id="stars" aria-hidden="true"></div>
+  <header>
+    <a class="brand" href="./index.html"><img src="assets/cube.svg" alt="">返回主站</a>
+    <nav aria-label="网站菜单">
+      <button data-open="save">我的存档</button>
+      <button data-open="faq">常见问题</button>
+      <a class="join-link" href="./index.html#join">加入我们</a>
+      <button data-open="about">关于本站</button>
+
+    </nav>
   </header>
-
-  <main>
-    <section class="hero" aria-labelledby="heroTitle">
-      <div class="intro">
-        <p class="eyebrow">MINECRAFT · WEB EDITION</p>
-        <h1 id="heroTitle">打开浏览器，<br><span class="accent">进入我的世界。</span></h1>
-        <p class="lead">不用下载启动器。用网页里的经典客户端，通过自建中继连接你的 <b>Minecraft 1.20.1</b> 世界。</p>
-        <div class="chips" aria-label="功能特性">
-          <span class="chip"><i class="dot"></i>Minecraft 1.20.1</span>
-          <span class="chip">官方 EaglercraftX 1.8.8</span>
-          <span class="chip">自建 TCP 中继</span>
-        </div>
-        <div class="cta-row">
-          <button class="btn btn-primary" id="ctaStart" type="button"><span class="play-icon" aria-hidden="true"></span><span>开始游戏</span></button>
-          <a class="btn btn-ghost" href="#guide">操作指引</a>
-        </div>
-        <p class="cta-note">点击后游戏区会加载。首次进入请按游戏内提示点三次“继续”。</p>
-        <div class="specs" aria-label="版本信息">
-          <div class="spec"><strong>1.8.8 → 1.20.1</strong><span>经典客户端 · 正式版世界</span></div>
-          <div class="spec"><strong>无需安装</strong><span>打开浏览器就能玩</span></div>
-          <div class="spec"><strong>本地演示</strong><span>中继与 ViaProxy 兼容层</span></div>
-        </div>
-      </div>
-
-      <section class="stage" id="play" data-state="idle" aria-label="游戏区域">
-        <div class="stage-top">
-          <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="stage-title" id="stageTitle">网页版 — 游戏区域</span>
-          <button class="stage-toggle" id="stageToggle" type="button" aria-pressed="false" hidden>放大游戏</button>
-          <span class="stage-port" id="stagePort">127.0.0.1</span>
-        </div>
-        <div class="screen" id="screen">
-          <div class="poster" id="poster">
-            <div class="poster-cloud c1" aria-hidden="true"></div>
-            <div class="poster-cloud c2" aria-hidden="true"></div>
-            <div class="poster-cloud c3" aria-hidden="true"></div>
-            <div class="poster-sun" aria-hidden="true"></div>
-            <div class="poster-mountains" aria-hidden="true"></div>
-            <div class="poster-ground" aria-hidden="true"></div>
-            <div class="poster-copy">
-              <div class="poster-badge">网页版 · READY</div>
-              <h2>世界已加载，<br>等你来探索。</h2>
-              <p>启动游戏，你的 1.20.1 生存世界就在浏览器里。</p>
-              <button class="btn btn-primary" id="bigStart" type="button"><span class="play-icon" aria-hidden="true"></span><span>启动游戏</span></button>
-            </div>
-          </div>
-          <iframe id="gameFrame" title="我们的服务器网页版游戏区域" allow="autoplay; pointer-lock; fullscreen; gamepad" allowfullscreen hidden></iframe>
-          <div class="loader" id="loader" role="status" aria-live="polite" hidden>
-            <div class="loader-bar" aria-hidden="true"><span></span></div>
-            <p id="loaderText">正在启动游戏…</p>
-            <small>首次加载约 15 MB，请稍等片刻</small>
-          </div>
-        </div>
-        <div class="stage-bottom">
-          <span class="stage-dot" aria-hidden="true"></span>
-          <span id="stageStatus" role="status" aria-live="polite">等待启动</span>
-          <span class="stage-tip">需较新版本 Chrome / Edge · 请开启声音</span>
-        </div>
-      </section>
-    </section>
-
-    <section class="guide" id="guide" aria-labelledby="guideTitle">
-      <div class="section-head">
-        <div>
-          <p class="kicker">HOW TO PLAY</p>
-          <h2 id="guideTitle">三步进入世界</h2>
-        </div>
-        <p class="section-note">第一次进入？照着下面做就好。</p>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <span class="card-num">01</span>
-          <h3>启动游戏</h3>
-          <p>点击“开始游戏”，等待游戏区里的方块世界加载出来。下次访问会快很多，也可以直接刷新页面重新进入。</p>
-        </article>
-        <article class="card">
-          <span class="card-num">02</span>
-          <h3>点三次“继续”</h3>
-          <p>首次进入会依次出现提示：内容提示点 <kbd>Done</kbd>，编辑资料再点 <kbd>Done</kbd>，默认用户名提示点 <kbd>Continue Anyway</kbd>。客户端会自动连接服务器。</p>
-        </article>
-        <article class="card">
-          <span class="card-num">03</span>
-          <h3>开始探索</h3>
-          <p>看到雪地、泥土和物品栏后，你就站在 1.20.1 的世界里了。用 <kbd>WASD</kbd> 移动，鼠标环顾四周，左键挖掘，右键放置方块。</p>
-        </article>
-      </div>
-      <div class="notice">
-        <span class="notice-mark" aria-hidden="true">!</span>
-        <p><b>运行要求：</b>建议使用较新版本的 Chrome / Edge 等支持 WebAssembly JSPI 的现代浏览器；如果游戏区一直黑屏或提示不支持，请先升级浏览器。页面使用官方 EaglercraftX 1.8.8 客户端，经本机 ViaProxy 兼容层接入 Minecraft 1.20.1 服务端。中继只连接配置中指定的后端地址，不会把浏览器变成任意端口代理。</p>
-      </div>
-    </section>
-  </main>
-
+  <div class="center">
+    <div class="wordmark">
+      <h1 aria-label="我的世界"><span>我的世界</span><canvas id="logo" hidden></canvas></h1>
+      <strong class="splash">网页版!</strong>
+    </div>
+    <p class="tag">在自己的电脑上启动，存档留在本机</p>
+    <div class="buttons">
+      <button class="btn green" id="start">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h2v1h2v1h2v2h2v1h2v1h2v2h-2v1h-2v1H9v2H7v1H5v1H3z"/></svg>
+        <span>本机游玩</span>
+      </button>
+      <button class="btn" data-open="guide">
+        <svg viewBox="0 0 20 18" aria-hidden="true"><path fill="#322336" d="M0 1h8v1h4V1h8v15h-8v1H8v-1H0z"/><path fill="#b76537" d="M1 3h18v12H1z"/><path fill="#fff5c1" d="M2 2h6v1h1v10H7v-1H2zM18 2h-6v1h-1v10h2v-1h5z"/><path fill="#b7946b" d="M3 5h4v1H3zM3 8h4v1H3zM13 5h4v1h-4zM13 8h4v1h-4z"/></svg>
+        游玩指南
+      </button>
+    </div>
+    <button id="status" data-open="setup"><i></i><span role="status">需先在本机运行 WebMC</span></button>
+  </div>
   <footer>
-    <strong>我们的服务器 · 网页版</strong> · 本地演示入口 · <a href="/">返回主站</a> · Minecraft 是 Mojang Studios 的商标，本项目与 Mojang 无关。
+    <span>Java 版 1.20.1</span>
+    <button data-open="about">非官方社区项目 · 关于本站</button>
   </footer>
-</div>
-
-<script>
-(function () {
-  "use strict";
-  var statusBox = document.getElementById("relayStatus");
-  var statusText = document.getElementById("relayStatusText");
-  var stage = document.getElementById("play");
-  var frame = document.getElementById("gameFrame");
-  var poster = document.getElementById("poster");
-  var loader = document.getElementById("loader");
-  var loaderText = document.getElementById("loaderText");
-  var stageStatus = document.getElementById("stageStatus");
-  var stageTitle = document.getElementById("stageTitle");
-  var cta = document.getElementById("ctaStart");
-  var bigStart = document.getElementById("bigStart");
-  var stageToggle = document.getElementById("stageToggle");
-  var started = false;
-
-  if (document.getElementById("stagePort")) {
-    document.getElementById("stagePort").textContent = location.host;
-  }
-
-  function checkHealth() {
-    if (!window.fetch) return;
-    fetch("/healthz", { cache: "no-store" })
-      .then(function (response) {
-        if (!response.ok) throw new Error("health " + response.status);
-        return response.json();
-      })
-      .then(function (data) {
-        if (!data || !data.ok) throw new Error("unhealthy");
-        statusBox.setAttribute("data-state", "online");
-        statusText.textContent = "中继在线 · " + data.connections + "/" + data.maxConnections;
-      })
-      .catch(function () {
-        statusBox.setAttribute("data-state", "offline");
-        statusText.textContent = "中继未连接";
-      });
-  }
-  checkHealth();
-  window.setInterval(checkHealth, 10000);
-
-  function setTheater(open) {
-    stage.classList.toggle("is-theater", open);
-    document.body.classList.toggle("theater-open", open);
-    stageToggle.setAttribute("aria-pressed", open ? "true" : "false");
-    stageToggle.textContent = open ? "还原" : "放大游戏";
-    if (stageToggle.hidden) stageToggle.hidden = false;
-  }
-
-  function startGame() {
-    if (started) return;
-    started = true;
-    setTheater(true);
-    poster.hidden = true;
-    loader.hidden = false;
-    frame.hidden = false;
-    stage.setAttribute("data-state", "loading");
-    stageStatus.textContent = "正在加载客户端…";
-    stageTitle.textContent = "网页版 — 正在启动";
-    cta.disabled = true;
-    if (cta.lastElementChild) cta.lastElementChild.textContent = "游戏已启动";
-    if (bigStart) bigStart.disabled = true;
-    loaderText.textContent = "正在启动游戏…";
-
-    var loaded = false;
-    var fallback = window.setTimeout(function () {
-      if (loaded) return;
-      loaderText.textContent = "首次加载需要一点时间，请继续等待…";
-    }, 9000);
-
-    frame.addEventListener("load", function () {
-      loaded = true;
-      window.clearTimeout(fallback);
-      loader.hidden = true;
-      stage.setAttribute("data-state", "playing");
-      stageStatus.textContent = "客户端已加载 · 按游戏内提示进入";
-    stageTitle.textContent = "网页版 — Minecraft";
-      try { frame.contentWindow.focus(); } catch (error) { /* ignore */ }
-    }, { once: true });
-
-    frame.src = "/play/";
-  }
-
-  function launchFromHero() {
-    startGame();
-    try {
-      stage.scrollIntoView({
-        behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-        block: "center",
-      });
-    } catch (error) { /* older browsers */ }
-  }
-
-  cta.addEventListener("click", launchFromHero);
-  bigStart.addEventListener("click", startGame);
-  stageToggle.addEventListener("click", function () {
-    setTheater(!stage.classList.contains("is-theater"));
-    if (stage.classList.contains("is-theater")) {
-      try { frame.contentWindow.focus(); } catch (error) { /* ignore */ }
-    }
-  });
-})();
-</script>
+</main>
+<dialog id="panel" aria-labelledby="headline">
+  <div class="panel-head"><h2 id="headline"></h2><button id="close" title="关闭" aria-label="关闭">×</button></div>
+  <div class="content">
+  <section id="setup" data-title="先在本机启动 WebMC" hidden>
+    <p>本站提供操作说明和本机入口，不提供游戏文件。只有已在这台电脑上启动 WebMC 的玩家才能进入世界。</p>
+    <ol>
+      <li>请准备有权使用的 WebMC 本地版，需要 Windows 10 / 11 x64 和新版 Edge 或 Chrome。</li>
+      <li>打开解压后的文件夹，双击 <b>启动WebMC.cmd</b>。</li>
+      <li>在自动打开的主页点击<b>网页游玩</b>，等世界就绪后点击<b>开始游戏</b>。</li>
+    </ol>
+    <a class="btn green" href="http://127.0.0.1:8787/game.html" target="_blank" rel="noopener">已启动，打开本机游戏页 ↗</a>
+  </section>
+  <section id="guide" data-title="游玩指南" hidden>
+    <p id="firstStep">完整解压本地版，双击 <b>启动WebMC.cmd</b>，等本机世界就绪后点击“开始游戏”。</p>
+    <h3>首次进入</h3>
+    <p>若出现 “press any key”，请点击游戏画面并按任意键。随后依次选择 <b>Done → Done → Continue Anyway</b>。如果自定义了昵称，最后一步可能跳过。</p>
+    <h3>基本操作</h3>
+    <div class="keys"><span><kbd>WASD</kbd> 移动</span><span><kbd>空格</kbd> 跳跃</span><span><kbd>左键</kbd> 挖掘</span><span><kbd>右键</kbd> 放置</span><span><kbd>E</kbd> 背包</span><span><kbd>Esc</kbd> 释放鼠标</span></div>
+    <h3>结束游玩</h3>
+    <p>按 Esc 释放鼠标，点“返回游戏菜单”再选<b>保存并关闭</b>。也可以双击 <b>停止WebMC.cmd</b>，等待世界保存完毕。</p>
+    <button class="btn green" data-open="setup" id="setupGuide">查看启动步骤</button>
+  </section>
+  <section id="save" data-title="我的存档" hidden>
+    <h3>世界保存在电脑上</h3>
+    <p>默认世界目录为 <b>WebMC\test-server\world</b>。下次从同一文件夹启动，使用相同的游戏昵称，就能继续冒险。</p>
+    <h3>备份或换电脑</h3>
+    <p>先双击 <b>停止WebMC.cmd</b> 并等到停止完成，再复制整个 <b>world</b> 文件夹。恢复前请先备份目标电脑已有的世界。</p>
+  </section>
+  <section id="faq" data-title="常见问题" hidden>
+    <details open><summary>能和朋友各自单机玩吗？</summary><p>可以。每人解压一份并在自己的电脑上启动。初始地形使用相同种子，之后的建筑、背包和进度分别保存在本机。</p></details>
+    <details><summary>手机或 Mac 可以玩吗？</summary><p>可以浏览介绍。游戏包适用于 Windows 10 / 11 x64，需要新版 Edge 或 Chrome、键盘和鼠标。</p></details>
+    <details><summary>启动失败或页面一直等待怎么办？</summary><p>完整解压到可写目录，再启动脚本。请检查本机 8787、25565 和 25568 端口是否被其他程序占用。详细错误见 logs 文件夹。</p></details>
+    <details><summary>游戏黑屏或提示浏览器不支持？</summary><p>请更新 Edge 或 Chrome，开启硬件加速，并使用脚本自动打开的浏览器窗口。客户端需要 WebAssembly GC 和 JSPI。</p></details>
+    <details><summary>为什么有些方块与原版不同？</summary><p>浏览器使用 1.8.8 客户端，通过 ViaProxy 接入本机 1.20.1 世界。部分新方块、界面和玩法会有差异。</p></details>
+  </section>
+  <section id="about" data-title="关于本站" hidden>
+    <h3>我们的服务器 · WebMC</h3>
+    <p>这里是网页版单机入口。每个人都有独立的本机世界，默认采用生存模式与和平难度。</p>
+    <p>游戏使用 EaglercraftX 1.8.8、ViaProxy 和 Minecraft Java 1.20.1。本站为非官方项目，与 Mojang Studios 或 Microsoft 无关联。</p>
+    <p>像素字体 · 方舟像素字体</p>
+  </section>
+  </div>
+</dialog>
 </body>
 </html>
+
