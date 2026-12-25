@@ -1,94 +1,68 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>WebMC · 我的世界本地单机指南</title>
-<meta name="description" content="在自己的 Windows 电脑上运行 WebMC，在浏览器里探索独立的 1.20.1 生存世界。">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>网页单机 · 1.20.1 兼容版</title>
 <link rel="icon" href="assets/cube.svg">
-<link rel="stylesheet" href="assets/home.css">
-<script defer src="assets/settings.js"></script>
-<script defer src="assets/home.js"></script>
+<style>
+@font-face{font-family:pixel;src:url(assets/pixel.woff2);font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:#fff;background:#171528;font:18px pixel,system-ui,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column}
+header,nav,.brand{display:flex;align-items:center;gap:10px}
+header{padding:8px max(14px,env(safe-area-inset-left));justify-content:space-between;border-bottom:3px solid #080611;background:#1c1b30}
+.brand{white-space:nowrap;text-shadow:2px 2px #080611;font-size:21px}
+.brand img{width:31px;image-rendering:pixelated}
+.brand span{color:#b4e68b;font-size:17px}
+button,a{cursor:pointer;color:#fff;font:inherit;text-decoration:none}
+.btn{display:inline-block;padding:5px 14px;line-height:22px;color:white;white-space:nowrap;background:#656576;text-shadow:2px 2px #262637;border:2px solid #090917;box-shadow:inset 2px 2px #fff5,inset -2px -2px #0005}
+.btn.green{background:#518833}
+.btn:hover,.btn:focus-visible{background:#535997;color:#fff7a7}
+main{position:relative;flex:1;background:#282747 url(assets/dusk.png) center/cover;image-rendering:pixelated;min-height:0}
+#loading{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:12px;text-shadow:2px 2px #151321;background:#1c1b3080}
+#loading img{width:54px}
+iframe{position:absolute;inset:0;border:0;width:100%;height:100%;background:transparent;image-rendering:auto}
+dialog{background:#faf1de;color:#252039;border:4px solid #17152a;box-shadow:inset -4px -4px #c8bca8,inset 4px 4px #fff,0 8px #11102277;padding:20px 24px;width:min(530px,94vw);max-height:92dvh;font-size:18px}
+dialog::backdrop{background:#0d0e21b5}
+h2{font-size:25px;margin:0 0 12px}p{margin:10px 0;line-height:1.55;font:16px/1.6 system-ui,sans-serif}
+p a{color:#385c28;text-decoration:underline}b{color:#3f6625}dialog .btn{margin-top:5px;width:100%}
+@media(max-width:740px){header{padding:6px 8px}nav,header,.brand{gap:5px}.brand{font-size:0}.brand img{width:24px}.brand span{font-size:15px}.btn{padding:4px 7px;font-size:16px}}
+@media(max-width:480px){.brand img,.home{display:none}.btn{font-size:14px;padding:3px 5px}nav{gap:3px}.brand span{font-size:13px}.brand{gap:0}}
+</style>
 </head>
 <body>
-<main class="scene" id="home">
-  <div id="stars" aria-hidden="true"></div>
-  <header>
-    <a class="brand" href="./index.html"><img src="assets/cube.svg" alt="">返回主站</a>
-    <nav aria-label="网站菜单">
-      <button data-open="save">我的存档</button>
-      <button data-open="faq">常见问题</button>
-      <a class="join-link" href="./index.html#join">加入我们</a>
-      <button data-open="about">关于本站</button>
-
-    </nav>
-  </header>
-  <div class="center">
-    <div class="wordmark">
-      <h1 aria-label="我的世界"><span>我的世界</span><canvas id="logo" hidden></canvas></h1>
-      <strong class="splash">网页版!</strong>
-    </div>
-    <p class="tag">在自己的电脑上启动，存档留在本机</p>
-    <div class="buttons">
-      <button class="btn green" id="start">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h2v1h2v1h2v2h2v1h2v1h2v2h-2v1h-2v1H9v2H7v1H5v1H3z"/></svg>
-        <span>本机游玩</span>
-      </button>
-      <button class="btn" data-open="guide">
-        <svg viewBox="0 0 20 18" aria-hidden="true"><path fill="#322336" d="M0 1h8v1h4V1h8v15h-8v1H8v-1H0z"/><path fill="#b76537" d="M1 3h18v12H1z"/><path fill="#fff5c1" d="M2 2h6v1h1v10H7v-1H2zM18 2h-6v1h-1v10h2v-1h5z"/><path fill="#b7946b" d="M3 5h4v1H3zM3 8h4v1H3zM13 5h4v1h-4zM13 8h4v1h-4z"/></svg>
-        游玩指南
-      </button>
-    </div>
-    <button id="status" data-open="setup"><i></i><span role="status">需先在本机运行 WebMC</span></button>
-  </div>
-  <footer>
-    <span>Java 版 1.20.1</span>
-    <button data-open="about">非官方社区项目 · 关于本站</button>
-  </footer>
+<header>
+ <div class="brand"><img src="assets/cube.svg" alt="">网页单机 <span>1.20.1 兼容版</span></div>
+ <nav><a class="btn home" href="./">首页</a><a class="btn" id="worlds" target="_blank" rel="noopener" href="game.html?saves=1">主菜单</a><button class="btn" id="tips">玩法与保存</button><button class="btn green" id="full">全屏</button></nav>
+</header>
+<main>
+ <div id="loading"><img src="assets/cube.svg" alt="">正在加载网页客户端…<small>首次加载需要一些时间</small></div>
+ <iframe title="Prismarine Web Client 单机游戏" id="client" allow="fullscreen; gamepad" referrerpolicy="no-referrer"></iframe>
 </main>
-<dialog id="panel" aria-labelledby="headline">
-  <div class="panel-head"><h2 id="headline"></h2><button id="close" title="关闭" aria-label="关闭">×</button></div>
-  <div class="content">
-  <section id="setup" data-title="先在本机启动 WebMC" hidden>
-    <p>本站提供操作说明和本机入口，不提供游戏文件。只有已在这台电脑上启动 WebMC 的玩家才能进入世界。</p>
-    <ol>
-      <li>请准备有权使用的 WebMC 本地版，需要 Windows 10 / 11 x64 和新版 Edge 或 Chrome。</li>
-      <li>打开解压后的文件夹，双击 <b>启动WebMC.cmd</b>。</li>
-      <li>在自动打开的主页点击<b>网页游玩</b>，等世界就绪后点击<b>开始游戏</b>。</li>
-    </ol>
-    <a class="btn green" href="http://127.0.0.1:8787/game.html" target="_blank" rel="noopener">已启动，打开本机游戏页 ↗</a>
-  </section>
-  <section id="guide" data-title="游玩指南" hidden>
-    <p id="firstStep">完整解压本地版，双击 <b>启动WebMC.cmd</b>，等本机世界就绪后点击“开始游戏”。</p>
-    <h3>首次进入</h3>
-    <p>若出现 “press any key”，请点击游戏画面并按任意键。随后依次选择 <b>Done → Done → Continue Anyway</b>。如果自定义了昵称，最后一步可能跳过。</p>
-    <h3>基本操作</h3>
-    <div class="keys"><span><kbd>WASD</kbd> 移动</span><span><kbd>空格</kbd> 跳跃</span><span><kbd>左键</kbd> 挖掘</span><span><kbd>右键</kbd> 放置</span><span><kbd>E</kbd> 背包</span><span><kbd>Esc</kbd> 释放鼠标</span></div>
-    <h3>结束游玩</h3>
-    <p>按 Esc 释放鼠标，点“返回游戏菜单”再选<b>保存并关闭</b>。也可以双击 <b>停止WebMC.cmd</b>，等待世界保存完毕。</p>
-    <button class="btn green" data-open="setup" id="setupGuide">查看启动步骤</button>
-  </section>
-  <section id="save" data-title="我的存档" hidden>
-    <h3>世界保存在电脑上</h3>
-    <p>默认世界目录为 <b>WebMC\test-server\world</b>。下次从同一文件夹启动，使用相同的游戏昵称，就能继续冒险。</p>
-    <h3>备份或换电脑</h3>
-    <p>先双击 <b>停止WebMC.cmd</b> 并等到停止完成，再复制整个 <b>world</b> 文件夹。恢复前请先备份目标电脑已有的世界。</p>
-  </section>
-  <section id="faq" data-title="常见问题" hidden>
-    <details open><summary>能和朋友各自单机玩吗？</summary><p>可以。每人解压一份并在自己的电脑上启动。初始地形使用相同种子，之后的建筑、背包和进度分别保存在本机。</p></details>
-    <details><summary>手机或 Mac 可以玩吗？</summary><p>可以浏览介绍。游戏包适用于 Windows 10 / 11 x64，需要新版 Edge 或 Chrome、键盘和鼠标。</p></details>
-    <details><summary>启动失败或页面一直等待怎么办？</summary><p>完整解压到可写目录，再启动脚本。请检查本机 8787、25565 和 25568 端口是否被其他程序占用。详细错误见 logs 文件夹。</p></details>
-    <details><summary>游戏黑屏或提示浏览器不支持？</summary><p>请更新 Edge 或 Chrome，开启硬件加速，并使用脚本自动打开的浏览器窗口。客户端需要 WebAssembly GC 和 JSPI。</p></details>
-    <details><summary>为什么有些方块与原版不同？</summary><p>浏览器使用 1.8.8 客户端，通过 ViaProxy 接入本机 1.20.1 世界。部分新方块、界面和玩法会有差异。</p></details>
-  </section>
-  <section id="about" data-title="关于本站" hidden>
-    <h3>我们的服务器 · WebMC</h3>
-    <p>这里是网页版单机入口。每个人都有独立的本机世界，默认采用生存模式与和平难度。</p>
-    <p>游戏使用 EaglercraftX 1.8.8、ViaProxy 和 Minecraft Java 1.20.1。本站为非官方项目，与 Mojang Studios 或 Microsoft 无关联。</p>
-    <p>像素字体 · 方舟像素字体</p>
-  </section>
-  </div>
+<dialog id="guide">
+ <h2>网页单机 · 1.20.1 兼容版</h2>
+ <p><b>操作</b>　点击画面控制鼠标，WASD 移动，空格跳跃，左键挖掘，右键使用或放置，E 打开背包，Esc 打开菜单。</p>
+ <p><b>保存进度</b>　每次点「网页游玩」都会新开一个世界。按 T 输入 <code>/export</code> 并回车可尝试导出 ZIP，请确认文件下载成功再退出。可将导出的 ZIP 拖入「主菜单」的游戏画面尝试读档。</p>
+ <p>兼容版的存档和读档可能失败。请保留 ZIP 备份，先验证读档再长期建造。已保存的世界可在「主菜单」→「Singleplayer」中查找。</p>
+ <p><b>关于原版</b>　此页嵌入 <a href="https://github.com/zardoy/minecraft-web-client" target="_blank" rel="noopener noreferrer">Prismarine Web Client</a>，按 1.20.1 配置启动。地形、物品和生物等与原版存在差异。完整 Java 版需用 <a href="https://www.minecraft.net/zh-hans/download" target="_blank" rel="noopener noreferrer">官方启动器</a>，在「安装配置」中新建 1.20.1 并进入单人游戏。</p>
+ <p>画面加载失败时可<a id="direct" target="_blank" rel="noopener noreferrer">直接打开 mcraft.fun ↗</a>。直连页面的存档空间可能独立。</p>
+ <form method="dialog"><button class="btn green">返回游戏</button></form>
 </dialog>
-</body>
-</html>
-
+<script>
+const $=id=>document.getElementById(id),game=$('client'),saves=new URLSearchParams(location.search).get('saves')==='1';
+const url=new URL('https://mcraft.fun/');
+if(saves){
+ $('worlds').textContent='新世界';$('worlds').href='game.html';document.title='主菜单 · 网页单机';
+ document.querySelector('.brand span').textContent='主菜单';
+}else{
+ url.search=new URLSearchParams({singleplayer:'1',version:'1.20.1',seed:'42',serverSetting:'gameMode:0'});
+ url.searchParams.append('serverSetting','worldFolder:"/temp"');
+}
+$('direct').href=url.href;
+$('tips').onclick=()=>$('guide').showModal();
+$('guide').onclose=()=>game.focus();
+$('full').hidden=!document.fullscreenEnabled;
+$('full').onclick=async()=>{try{await game.requestFullscreen();game.focus()}catch{$('guide').showModal()}};
+game.onload=()=>{$('loading')?.remove();game.focus()};
+game.src=url.href;
+</script>
+</body></html>
