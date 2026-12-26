@@ -229,7 +229,7 @@ if(joining){
  const modern=params.get('v')==='26.3';
  const local26=modern&&location.hostname==='127.0.0.1'&&document.body.dataset.adapter==='26.3';
  const featured=modern&&!local26&&params.get('custom')!=='1';
- const relay=featured && (document.body.dataset.relay==='self'?location.origin:document.body.dataset.relay);
+ const relay=featured && (document.body.dataset.relay==='self'?location.origin:document.body.dataset.relay||"https://lwdsj-26-3.onrender.com");
  let wake;
  const target='play.simpfun.cn:16284';
  const nicknameKey='lwdsj.nickname.'+target;
