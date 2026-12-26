@@ -1,0 +1,5 @@
+*
+!_relay/
+!_relay/*.cjs
+!_relay/package*.json
+!game.html

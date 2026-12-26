@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: lwdsj-26-3
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./_relay/Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeployTrigger: off
