@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>欢迎来到我们的大家庭 · 我的世界服务器</title>
-<meta name="description" content="我们的服务器 · 查看服务器地址与QQ群，或在新标签页打开 1.20.1 兼容版单机世界。">
+<meta name="description" content="我们的服务器 · 查看服务器地址与QQ群，或在新标签页打开 26.3 网页联机确认页。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'><rect width='16' height='16' fill='%238B5A3C'/><rect width='16' height='4' fill='%237CC04B'/><rect width='16' height='1' fill='%2393D45E'/><rect x='3' y='4' width='3' height='1' fill='%237CC04B'/><rect x='9' y='4' width='2' height='1' fill='%237CC04B'/><rect x='5' y='9' width='2' height='2' fill='%236B4429'/><rect x='11' y='11' width='2' height='1' fill='%236B4429'/></svg>">
 <script>document.documentElement.className += " js";</script>
 <style>
@@ -347,7 +347,7 @@ a, button, .btn, .hint, .sound-toggle { cursor: var(--sword) 2 2, pointer; }
 }
 </style>
 <link rel="stylesheet" href="assets/server.css">
-<script src="assets/settings.js"></script>
+<script src="assets/settings.js?v=263-2"></script>
 <style>.hero-actions{flex-wrap:wrap}@media(max-width:480px){.hero-actions{gap:10px}.hero-actions .btn{font-size:clamp(15px,4.6vw,19px);min-width:0;padding:9px 7px}}</style><style>.edition{font-size:18px;margin-top:19px;color:#fff;text-shadow:2px 2px #282335,0 1px 5px #201f30}.hero-content .hint{margin-top:12px}#soundBtn{position:fixed;z-index:60;bottom:max(14px,env(safe-area-inset-bottom))}</style></head>
 <body>
 
@@ -358,7 +358,7 @@ a, button, .btn, .hint, .sound-toggle { cursor: var(--sword) 2 2, pointer; }
     <a class="btn" href="#home">首页</a>
     <a class="btn" href="#server">服务器地址</a>
     <a class="btn" href="#qq">QQ群</a>
-    <a class="btn done play-entry" href="game.html" target="_blank" rel="noopener">网页游玩</a>
+    <a class="btn done play-entry" href="game.html?join=1&v=26.3" target="_blank" rel="noopener">进入联机</a>
   </div>
 </nav>
 
@@ -370,8 +370,8 @@ a, button, .btn, .hint, .sound-toggle { cursor: var(--sword) 2 2, pointer; }
       <!-- 黄色小字：可以改成任何一句话 -->
       <p class="splash">一起冒险吧！</p>
     </div>
-    <div class="hero-actions"><a class="btn done play-entry" href="game.html" target="_blank" rel="noopener">网页游玩</a><a class="btn" href="game.html?join=1&v=26.3" target="_blank" rel="noopener">26.3 联机</a><a class="btn" href="game.html?saves=1" target="_blank" rel="noopener">中文主菜单</a></div>
-    <div class="edition">简体中文 · 1.20.1 单机 · 26.3 兼容联机</div>
+    <div class="hero-actions"><a class="btn done play-entry" href="game.html?join=1&v=26.3" target="_blank" rel="noopener">进入联机</a><a class="btn" href="game.html" target="_blank" rel="noopener">单机游玩</a><a class="btn" href="game.html?saves=1" target="_blank" rel="noopener">中文主菜单</a></div>
+    <div class="edition">26.3 联机测试 · 等待服主启用跨版本支持</div>
     <a class="hint" href="#join">
       <span>查看服务器地址与QQ群</span>
       <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="4" width="12" height="2" fill="#fff"/><rect x="4" y="6" width="8" height="2" fill="#fff"/><rect x="6" y="8" width="4" height="2" fill="#fff"/><rect x="7" y="10" width="2" height="2" fill="#fff"/></svg>
@@ -393,14 +393,14 @@ a, button, .btn, .hint, .sound-toggle { cursor: var(--sword) 2 2, pointer; }
 
   <!-- ====== 网页游玩：在新标签页打开本站的独立游戏页 ====== -->
   <div class="reveal play-box" id="webplay">
-    <a class="panel play-panel" id="playLink" href="game.html" target="_blank" rel="noopener">
+    <a class="panel play-panel" id="playLink" href="game.html?join=1&v=26.3" target="_blank" rel="noopener">
       <svg class="icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="14" height="11" fill="#1E1E1E"/><rect x="2" y="2" width="12" height="9" fill="#4F6FDB"/><rect x="3" y="3" width="12" height="1" fill="#6D8BEA"/><rect x="2" y="7" width="12" height="1" fill="#93D45E"/><rect x="2" y="8" width="12" height="3" fill="#7CC04B"/><rect x="2" y="10" width="12" height="1" fill="#8B5A3C"/><rect x="4" y="8" width="2" height="1" fill="#5E9E38"/><rect x="9" y="9" width="2" height="1" fill="#5E9E38"/><rect x="10" y="3" width="2" height="2" fill="#FFE36E"/><rect x="4" y="4" width="3" height="1" fill="#FFFFFF"/><rect x="5" y="5" width="3" height="1" fill="#FFFFFF"/><rect x="6" y="12" width="4" height="2" fill="#1E1E1E"/><rect x="4" y="14" width="8" height="1" fill="#1E1E1E"/></svg>
       <div class="play-info">
-        <h3>网页游玩</h3>
-        <p>1.20.1 网页兼容版 · 单机生存，无需安装。</p>
-        <p class="play-hint">由 mcraft.fun 提供，玩法与原版有差异。离开前请手动保存。</p>
+        <h3>网页联机</h3>
+        <p>地址已填好，核对昵称后点「连接服务器」。</p>
+        <p class="play-hint">若提示版本过旧，请等待服主开通跨版本联机。</p>
       </div>
-      <span class="btn done play-enter">开始单机</span>
+      <span class="btn done play-enter">进入联机</span>
     </a>
   </div>
 
@@ -413,8 +413,8 @@ a, button, .btn, .hint, .sound-toggle { cursor: var(--sword) 2 2, pointer; }
           <h3>服务器地址</h3>
         </div>
         <!-- 如果端口不是 25565，可以直接写成 play.example.com:12345 这种形式 -->
-        <div class="field" id="ipField">play.example.com</div>
-        <p class="meta">端口：<span id="port">25565</span><span id="serverExample"> · 示例地址</span></p>
+        <div class="field" id="ipField">play.simpfun.cn:16284</div>
+        <p class="meta">端口：<span id="port">16284</span><span id="serverExample"> · 示例地址</span></p>
         <div class="actions">
           <button class="btn" type="button" data-copy="#ipField">复制地址</button>
         </div>
@@ -439,7 +439,7 @@ a, button, .btn, .hint, .sound-toggle { cursor: var(--sword) 2 2, pointer; }
     </div>
   </div>
 
-  <p class="tip reveal">本站公益服暂未开放，上方地址与群号为示例。<a href="game.html?join=1" style="color:#c1ec89" target="_blank" rel="noopener">连接第三方服务器 ↗</a><br>完整 Java 原版请在 <a href="https://www.minecraft.net/zh-hans/download" style="color:#c1ec89" target="_blank" rel="noopener noreferrer">官方启动器 ↗</a> 的「安装配置」中选择 1.20.1。</p>
+  <p class="tip reveal">网页客户端由 mcraft.fun 提供。QQ群号为示例。<a href="game.html?join=1" style="color:#c1ec89" target="_blank" rel="noopener">连接第三方服务器 ↗</a><br>完整 Java 原版请在 <a href="https://www.minecraft.net/zh-hans/download" style="color:#c1ec89" target="_blank" rel="noopener noreferrer">官方启动器 ↗</a> 的「安装配置」中选择 1.20.1。</p>
 </section>
 
 <footer class="foot">
@@ -453,9 +453,9 @@ a, button, .btn, .hint, .sound-toggle { cursor: var(--sword) 2 2, pointer; }
 <script>
 (function () {
   var info = window.webmcSettings || {};
-  var address = info.server || "play.example.com";
+  var address = info.server || "play.simpfun.cn:16284";
   document.getElementById("ipField").textContent = address;
-  document.getElementById("port").textContent = info.port || 25565;
+  document.getElementById("port").textContent = info.port || 16284;
   document.getElementById("serverExample").hidden = address !== "play.example.com";
   document.getElementById("qqField").textContent = info.qq || "123456789";
   document.getElementById("qqName").textContent = info.qqName || "示例服务器交流群";
