@@ -348,7 +348,7 @@ a, button, .btn, .hint, .sound-toggle { cursor: var(--sword) 2 2, pointer; }
 </style>
 <link rel="stylesheet" href="assets/server.css">
 <script src="assets/settings.js"></script>
-<style>.edition{font-size:18px;margin-top:19px;color:#fff;text-shadow:2px 2px #282335,0 1px 5px #201f30}.hero-content .hint{margin-top:12px}#soundBtn{position:fixed;z-index:60;bottom:max(14px,env(safe-area-inset-bottom))}</style></head>
+<style>.hero-actions{flex-wrap:wrap}@media(max-width:480px){.hero-actions{gap:10px}.hero-actions .btn{font-size:clamp(15px,4.6vw,19px);min-width:0;padding:9px 7px}}</style><style>.edition{font-size:18px;margin-top:19px;color:#fff;text-shadow:2px 2px #282335,0 1px 5px #201f30}.hero-content .hint{margin-top:12px}#soundBtn{position:fixed;z-index:60;bottom:max(14px,env(safe-area-inset-bottom))}</style></head>
 <body>
 
 <!-- ====== 顶部导航：下面的“我们的服务器”可以改成你的服务器名字 ====== -->
@@ -370,7 +370,7 @@ a, button, .btn, .hint, .sound-toggle { cursor: var(--sword) 2 2, pointer; }
       <!-- 黄色小字：可以改成任何一句话 -->
       <p class="splash">一起冒险吧！</p>
     </div>
-    <div class="hero-actions"><a class="btn done play-entry" href="game.html" target="_blank" rel="noopener">网页游玩</a><a class="btn" href="game.html?saves=1" target="_blank" rel="noopener">中文主菜单</a></div>
+    <div class="hero-actions"><a class="btn done play-entry" href="game.html" target="_blank" rel="noopener">网页游玩</a><a class="btn" href="game.html?join=1" target="_blank" rel="noopener">第三方联机</a><a class="btn" href="game.html?saves=1" target="_blank" rel="noopener">中文主菜单</a></div>
     <div class="edition">简体中文 · 1.20.1 网页兼容版</div>
     <a class="hint" href="#join">
       <span>查看服务器地址与QQ群</span>
@@ -439,7 +439,7 @@ a, button, .btn, .hint, .sound-toggle { cursor: var(--sword) 2 2, pointer; }
     </div>
   </div>
 
-  <p class="tip reveal">联机暂未开放，服务器地址与群号为示例。<br>完整 Java 原版请在 <a href="https://www.minecraft.net/zh-hans/download" style="color:#c1ec89" target="_blank" rel="noopener noreferrer">官方启动器 ↗</a> 的「安装配置」中选择 1.20.1。</p>
+  <p class="tip reveal">本站公益服暂未开放，上方地址与群号为示例。<a href="game.html?join=1" style="color:#c1ec89" target="_blank" rel="noopener">连接第三方服务器 ↗</a><br>完整 Java 原版请在 <a href="https://www.minecraft.net/zh-hans/download" style="color:#c1ec89" target="_blank" rel="noopener noreferrer">官方启动器 ↗</a> 的「安装配置」中选择 1.20.1。</p>
 </section>
 
 <footer class="foot">
